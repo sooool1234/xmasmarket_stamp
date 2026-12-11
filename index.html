@@ -122,6 +122,8 @@ h2{margin:0 0 10px;font-family:var(--font-display);font-weight:400;font-size:20p
 #toast.show{opacity:1;transform:translate(-50%,0)}
 
 #dev{border:1px dashed var(--muted);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px}
+#devBody{display:flex;flex-direction:column;gap:10px}
+#dev input{font:500 16px var(--font-body);width:110px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
 #dev .row{display:flex;flex-wrap:wrap;gap:8px}
 #dev button{font:500 13px var(--font-body);color:var(--ink);background:var(--bg-2);border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer}
 #dev button:focus-visible{outline:2px solid var(--gold)}
@@ -154,6 +156,15 @@ h2{margin:0 0 10px;font-family:var(--font-display);font-weight:400;font-size:20p
 @keyframes shake{0%,100%{transform:none}20%{transform:translate(-3px,2px)}40%{transform:translate(3px,-2px)}60%{transform:translate(-2px,1px)}80%{transform:translate(2px,-1px)}}
 .booth.fresh .no{animation:inkpop .9s cubic-bezier(.2,1.4,.4,1)}
 @keyframes inkpop{0%{transform:scale(2.4) rotate(-20deg);box-shadow:0 0 0 0 rgba(255,207,107,.8)}60%{transform:scale(.92)}100%{transform:none;box-shadow:0 0 0 14px rgba(255,207,107,0)}}
+#pinModal{position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:20px;background:rgba(10,8,40,.8)}
+#pinModal.open{display:grid;animation:fadein .25s}
+#pinForm{width:100%;max-width:300px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;align-items:center;gap:10px}
+#pinForm b{font-family:var(--font-display);font-weight:400;font-size:20px}
+#pinForm p{margin:0;color:var(--muted);font-size:13px}
+#pinIn{width:100%;text-align:center;letter-spacing:.5em;font:700 24px var(--font-body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px}
+#pinIn:focus-visible{outline:2px solid var(--gold)}
+.pin-msg{min-height:1.4em;color:var(--red)!important}
+.btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--line);padding:8px 22px}
 /* postcard */
 #postcard{position:fixed;inset:0;z-index:40;display:none;place-items:center;padding:20px max(16px,env(safe-area-inset-right,0px)) 20px max(16px,env(safe-area-inset-left,0px));background:rgba(10,8,40,.84);overflow:auto}
 #postcard.open{display:grid;animation:fadein .4s}
@@ -203,6 +214,13 @@ h2{margin:0 0 10px;font-family:var(--font-display);font-weight:400;font-size:20p
 
   <section id="dev" hidden>
     <b>테스트 및 운영 도구</b>
+    <form id="devLock" class="row" autocomplete="off">
+      <label for="pin" style="font-size:13px;color:var(--muted)">직원 암호</label>
+      <input id="pin" type="password" inputmode="numeric" maxlength="8" autocomplete="off">
+      <button type="submit">열기</button>
+      <span id="pinErr" hidden style="font-size:13px;color:var(--red)">암호가 달라요</span>
+    </form>
+    <div id="devBody" hidden>
     <div class="row" id="devStamp"></div>
     <div class="row" id="devSeal"></div>
     <div class="row">
@@ -210,6 +228,7 @@ h2{margin:0 0 10px;font-family:var(--font-display);font-weight:400;font-size:20p
       <button type="button" id="devQr">부스 QR 만들기</button>
     </div>
     <div id="qrs" hidden></div>
+    </div>
   </section>
 </main>
 <div id="stampFx" aria-hidden="true">
@@ -227,6 +246,15 @@ h2{margin:0 0 10px;font-family:var(--font-display);font-weight:400;font-size:20p
     <button type="button" class="btn" data-act="close">닫기</button>
   </div>
 </div>
+<div id="pinModal" role="dialog" aria-label="직원 확인">
+  <form id="pinForm" autocomplete="off">
+    <b>직원 확인</b>
+    <p>직원이 암호를 입력해 주세요.</p>
+    <input id="pinIn" type="password" inputmode="numeric" maxlength="8" autocomplete="off" aria-label="직원 암호">
+    <p id="pinMsg" class="pin-msg" aria-live="polite"></p>
+    <button type="button" id="pinCancel" class="btn ghost">취소</button>
+  </form>
+</div>
 <div id="toast" role="status"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -234,6 +262,7 @@ h2{margin:0 0 10px;font-family:var(--font-display);font-weight:400;font-size:20p
 /* ===== 설정: 여기만 고치면 됩니다 ===== */
 const CONFIG = {
   storageKey: 'tjg-xmas-hanok-2026',
+  staffPin: '2525',                                // 직원 암호(테스트 도구 열 때). 행사 전에 꼭 바꾸세요
   rewards: {
     vin:  { at: 4, title: '뱅쇼 1잔 증정', text: '이 화면을 직원에게 보여 주세요.' },
     draw: { at: 6, title: '선물 뽑기 도전권', text: '구매 후 이 화면을 직원에게 보여 주세요.' },
@@ -453,7 +482,21 @@ function holdStart(btn){
   hold.raf = requestAnimationFrame(step);
 }
 function holdCancel(){ if(!hold) return; cancelAnimationFrame(hold.raf); hold.btn.style.setProperty('--p',0); hold=null; }
-function finish(key){ state.used[key] = Date.now(); save(); renderReward(); toast('사용 처리했어요'); }
+let pending = null;
+function finish(key){            // 꾹 누르기가 끝나면 직원 암호를 먼저 확인
+  pending = key; $('pinIn').value = ''; $('pinMsg').textContent = '';
+  $('pinModal').classList.add('open'); setTimeout(()=>$('pinIn').focus(),60);
+}
+function closePin(){ $('pinModal').classList.remove('open'); pending = null; }
+function redeem(key){ state.used[key] = Date.now(); save(); renderReward(); toast('사용 처리했어요'); }
+function checkPin(){
+  const v = $('pinIn').value;
+  if(v === CONFIG.staffPin){ const k = pending; closePin(); if(k) redeem(k); }
+  else if(v.length >= CONFIG.staffPin.length){ $('pinMsg').textContent = '암호가 달라요'; $('pinIn').value = ''; }
+}
+$('pinIn').addEventListener('input',checkPin);
+$('pinForm').addEventListener('submit',e=>{ e.preventDefault(); checkPin(); });
+$('pinCancel').addEventListener('click',closePin);
 document.addEventListener('pointerdown',e=>{ const b=e.target.closest('.hold'); if(b){ e.preventDefault(); holdStart(b);} });
 ['pointerup','pointercancel','pointerleave'].forEach(ev=>document.addEventListener(ev,holdCancel));
 document.addEventListener('contextmenu',e=>{ if(e.target.closest('.hold')) e.preventDefault(); });
@@ -481,10 +524,16 @@ function handleUrl(){
 window.addEventListener('hashchange',handleUrl);
 
 /* 테스트 도구: 제목을 5번 연속 누르면 열립니다 */
+function lockDev(){ $('devBody').hidden = true; $('devLock').hidden = false; $('qrs').hidden = true; $('pin').value=''; $('pinErr').hidden = true; }
+$('devLock').addEventListener('submit',e=>{
+  e.preventDefault();
+  if($('pin').value === CONFIG.staffPin){ $('devBody').hidden = false; $('devLock').hidden = true; }
+  else { $('pinErr').hidden = false; $('pin').value=''; }
+});
 let taps = 0, tapT;
 $('ttl').addEventListener('click',()=>{
   taps++; clearTimeout(tapT); tapT = setTimeout(()=>taps=0,1500);
-  if(taps>=5){ taps=0; $('dev').hidden = !$('dev').hidden; }
+  if(taps>=5){ taps=0; lockDev(); $('dev').hidden = !$('dev').hidden; }
 });
 $('devStamp').innerHTML = CONFIG.booths.map((b,i)=>`<button type="button" data-i="${i}">${i+1}번 찍기</button>`).join('');
 $('devStamp').addEventListener('click',e=>{ const b=e.target.closest('button'); if(b) stamp(+b.dataset.i); });

@@ -1,6 +1,11 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14123a">
+<meta name="format-detection" content="telephone=no">
 <title>한옥마을 크리스마스 스탬프</title>
-<meta name="claude:search" content="전통주 크리스마스마켓용 모바일 스탬프 페이지. 부스 6곳의 QR을 찍을 때마다 밤의 한옥마을 일러스트가 한 조각씩 밝아지고, 3개 이상 모으면 선물 뽑기 도전권이 열립니다. 스탬프 랠리, 스탬프투어, 크리스마스 빌리지와 비슷합니다.">
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap">
@@ -184,6 +189,13 @@ h2{margin:0 0 10px;font-family:var(--font-display);font-weight:400;font-size:20p
 </style>
 
 
+<style>
+html{-webkit-text-size-adjust:100%;background:#14123a}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+img{max-width:100%}
+</style>
+</head>
+<body>
 <main class="wrap">
   <header>
     <p class="eyebrow">전통주갤러리 · 크리스마스마켓</p>
@@ -555,3 +567,6 @@ $('devQr').addEventListener('click',()=>{
 buildScene(); render(); handleUrl();
 showPostcardOnce(900);   // 6개를 모은 뒤 처음 다시 열었을 때도 한 번 자동으로 보여 줌
 </script>
+
+</body>
+</html>

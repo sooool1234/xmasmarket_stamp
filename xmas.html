@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>전통주갤러리 크리스마스 두컷</title>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f6eee0;color:#4a1c18;font-family:Gaegu,sans-serif;text-align:center;padding:16px}
+canvas{width:100%;max-width:420px;height:auto;touch-action:manipulation;cursor:pointer;box-shadow:0 6px 20px #0003}
+p{font-size:19px;margin:6px 0 12px}
+.row{display:flex;gap:8px;max-width:420px;margin:12px auto}
+button{flex:1;font:700 20px Gaegu,sans-serif;padding:12px;border:0;border-radius:12px;background:#9e2f28;color:#fff7e8}
+button:disabled{opacity:.4}
+</style>
+</head>
+<body>
+<p>사진 칸을 눌러 촬영하거나 앨범에서 골라주세요</p>
+<canvas id="c" width="1200" height="1800" aria-label="2컷 사진 프레임"></canvas>
+<div class="row"><button id="a">첫 번째 컷</button><button id="b">두 번째 컷</button></div>
+<div class="row"><button id="save" disabled>사진 저장하기</button></div>
+<p id="msg"></p>
+<input id="file" type="file" accept="image/*" hidden>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d'),file=document.getElementById('file'),
+save=document.getElementById('save'),msg=document.getElementById('msg');
+const slots=[{x:70,y:70,w:1060,h:680},{x:70,y:790,w:1060,h:680}],imgs=[null,null];
+let cur=0,blob=null,seed;
+const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+
+function blobShape(cx,cy,rx,ry,fill){x.beginPath();x.ellipse(cx,cy,rx,ry,0,0,7);x.fillStyle=fill;x.fill()}
+// 오일파스텔 느낌: 색을 채운 뒤 짧은 붓자국을 겹침
+function pastel(d,color){
+  const p=new Path2D(d);x.fillStyle=color;x.fill(p);
+  x.save();x.clip(p);x.lineWidth=5;
+  for(let i=0;i<550;i++){const px=rnd()*400-200,py=rnd()*440-220;
+    x.strokeStyle=['#ffffff55','#ffffff2b','#7a241826','#ffd9a033'][i%4];
+    x.beginPath();x.moveTo(px,py);x.lineTo(px+8+rnd()*18,py-5-rnd()*12);x.stroke()}
+  x.restore();
+}
+const oval=(cx,cy,rx,ry)=>`M${cx-rx} ${cy}a${rx} ${ry} 0 1 0 ${rx*2} 0a${rx} ${ry} 0 1 0 ${-rx*2} 0Z`;
+// 술 보따리를 든 산타
+function santa(){
+  x.save();x.translate(975,1590);x.lineCap=x.lineJoin='round';
+  pastel(oval(0,0,195,190),'#f1d9cc');
+  pastel(oval(-48,150,48,24),'#354b78');pastel(oval(50,150,48,24),'#354b78');
+  pastel('M-78 0 Q-125 70-112 140 Q0 170 112 140 Q125 70 78 0 Z','#e8413a');
+  pastel('M-110 122 Q0 148 110 122 L112 143 Q0 170-112 143 Z','#fffaf2');
+  pastel(oval(0,-52,80,68),'#f7b9ad');
+  pastel('M-86-45 Q-105 35-45 55 Q-25 95 10 70 Q65 85 72 40 Q108 15 84-45 Q45-5 0-28 Q-45-5-86-45Z','#fffaf2');
+  pastel('M-80-90 Q-45-185 40-172 Q120-160 128-70 L92-82 Q85-115 76-88 Z','#e8413a');
+  pastel('M-88-100 Q0-135 88-100 L85-75 Q0-105-85-75 Z','#fffaf2');
+  pastel(oval(122,-65,23,23),'#fffaf2');
+  pastel(oval(-30,-55,7,9),'#2d3c6b');pastel(oval(30,-55,7,9),'#2d3c6b');
+  pastel(oval(0,-34,13,11),'#e65d58');
+  pastel(oval(-55,-32,17,11),'#f08893');pastel(oval(55,-32,17,11),'#f08893');
+  // 초록 보자기에 싼 술병
+  pastel('M84 30 h24 v32 q28 14 22 45 h-68 q-6-31 22-45Z','#f4e4bd');
+  pastel('M45 95 Q96 70 150 95 Q165 165 98 168 Q30 165 45 95Z','#3f8a63');
+  pastel('M96 88 L58 62 Q55 95 96 88 Q140 100 138 62Z','#f2c53d');
+  pastel(oval(48,112,23,20),'#fffaf2');
+  x.restore();
+}
+function cover(img,s){
+  const r=Math.max(s.w/img.width,s.h/img.height),w=s.w/r,h=s.h/r;
+  x.drawImage(img,(img.width-w)/2,(img.height-h)/2,w,h,s.x,s.y,s.w,s.h);
+}
+function draw(forSave){
+  seed=7;
+  x.fillStyle='#9e2f28';x.fillRect(0,0,1200,1800);
+  slots.forEach((s,i)=>{
+    x.fillStyle='#f6eee0';x.fillRect(s.x-10,s.y-10,s.w+20,s.h+20);
+    if(imgs[i])cover(imgs[i],s);
+    else if(!forSave){x.fillStyle='#9e2f28';x.textAlign='center';x.font='700 60px Gaegu,sans-serif';
+      x.fillText('＋ '+(i+1)+'번째 사진',s.x+s.w/2,s.y+s.h/2+20)}
+  });
+  x.textAlign='left';x.fillStyle='#fff3dd';
+  x.font='700 100px Gaegu,cursive';x.fillText('Merry Christmas',75,1615,660);
+  x.font='700 72px Gaegu,cursive';x.fillText('with 전통주갤러리',80,1715);
+  for(let i=0;i<45;i++){const left=rnd()<.5;
+    blobShape(left?10+rnd()*40:1150+rnd()*40,rnd()*1800,4+rnd()*7,4+rnd()*7,'#fff8eccc')}
+  santa();
+}
+function pick(i){cur=i;file.value='';file.click()}
+document.getElementById('a').onclick=()=>pick(0);
+document.getElementById('b').onclick=()=>pick(1);
+c.onclick=e=>{const r=c.getBoundingClientRect(),y=(e.clientY-r.top)/r.height*1800;
+  if(y<1470)pick(y<770?0:1)};
+file.onchange=()=>{
+  const f=file.files[0];if(!f)return;
+  const url=URL.createObjectURL(f),img=new Image();
+  img.onload=()=>{imgs[cur]=img;URL.revokeObjectURL(url);update()};
+  img.onerror=()=>msg.textContent='이 사진은 열 수 없어요. 다른 사진을 골라주세요.';
+  img.src=url;
+};
+function update(){
+  blob=null;save.disabled=true;
+  const ready=imgs[0]&&imgs[1];
+  if(ready){draw(true);c.toBlob(b=>{blob=b;save.disabled=false},'image/jpeg',.92)}
+  else draw();
+}
+save.onclick=async()=>{
+  const f=new File([blob],'christmas-2cut.jpg',{type:'image/jpeg'});
+  if(/iPhone|iPad|iPod/.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[f]})){
+    try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}
+  }
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=f.name;a.click();
+  msg.textContent='저장이 안 되면 화면을 캡처해 주세요.';
+};
+draw();
+document.fonts.load('700 60px Gaegu','Merry 전통주갤러리번째사진').then(update).catch(()=>{});
+</script>
+</body>
+</html>

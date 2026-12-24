@@ -3,28 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#14123a">
+<meta name="theme-color" content="#fbf6ea">
 <meta name="format-detection" content="telephone=no">
 <title>한옥마을 크리스마스 스탬프</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pacifico&family=Jua&family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <style>
 /* Layout: 한 장짜리 모바일 세로 페이지. 위에서 아래로 제목, 마을 일러스트(6조각), 보상 카드, 부스 목록. */
 :root{
-  color-scheme: dark;
-  --bg:#14123a;
-  --bg-2:#1c1a4b;
-  --panel:#24215a;
-  --line:#3d3984;
-  --ink:#f8f2ff;
-  --muted:#bcb3e3;
-  --gold:#ffcf6b;
-  --gold-ink:#3a2608;
-  --red:#ee5a5f;
-  --green:#5fd0a0;
-  --font-display:'Jua','Noto Sans KR',system-ui,sans-serif;
-  --font-body:'Noto Sans KR',system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  color-scheme: light;
+  --bg:#fbf6ea;
+  --bg-2:#fbf6ea;
+  --panel:#fffdf6;
+  --line:#e6d6b8;
+  --ink:#4a1d17;
+  --muted:#7d5a48;
+  --gold:#e3b23c;
+  --gold-ink:#fff8e8;
+  --red:#a51d1d;
+  --red-deep:#6f1816;
+  --green:#1f5b3a;
+  --font-display:'Jua','Noto Sans KR',sans-serif;
+  --font-body:'Gowun Dodum','Noto Sans KR',system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -38,17 +39,18 @@ body{
   padding-inline:max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px));
   padding-block:20px 40px;
   -webkit-tap-highlight-color:transparent;
+  word-break:keep-all;
 }
 .wrap{max-width:440px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
 header{display:flex;flex-direction:column;gap:6px;text-align:left}
 .eyebrow{margin:0;font-size:12px;letter-spacing:.14em;color:var(--gold);font-weight:700}
-h1{margin:0;font-family:var(--font-display);font-weight:400;font-size:34px;line-height:1.15;text-wrap:balance;user-select:none;-webkit-user-select:none}
+h1{margin:0;color:var(--red);font-family:var(--font-display);font-weight:700;font-size:34px;line-height:1.15;text-wrap:balance;user-select:none;-webkit-user-select:none}
 .lede{margin:0;color:var(--muted);font-size:14px}
-h2{margin:0 0 10px;font-family:var(--font-display);font-weight:400;font-size:20px}
+h2{margin:0 0 10px;font-family:var(--font-display);font-weight:700;font-size:20px}
 
 /* scene */
 .scene-card{display:flex;flex-direction:column;gap:12px}
-.scene{position:relative;width:100%;aspect-ratio:3/4;border-radius:22px;overflow:hidden;background:#14123a;border:2px solid var(--line);box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.scene{position:relative;width:100%;aspect-ratio:3/4;border-radius:22px;overflow:hidden;background:#3b1714;border:6px solid var(--red);outline:1px solid var(--gold);outline-offset:-10px;box-shadow:0 10px 26px rgba(90,40,20,.25)}
 .scene.complete{border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,207,107,.25),0 10px 50px rgba(255,190,80,.25)}
 .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;user-select:none;-webkit-user-drag:none}
 .photo.base{opacity:0;transition:opacity 1.6s ease}
@@ -63,7 +65,7 @@ h2{margin:0 0 10px;font-family:var(--font-display);font-weight:400;font-size:20p
 .fl{position:absolute;top:-12px;border-radius:50%;background:#fff;opacity:.85;pointer-events:none;animation:fall2 linear infinite}
 @keyframes fall2{to{top:104%}}
 .badge{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;display:grid;place-items:center;
-  font-family:var(--font-display);font-size:16px;color:#fff;background:rgba(20,18,58,.72);border:2px dashed rgba(255,255,255,.7);
+  font-family:var(--font-display);font-size:16px;color:#fff;background:rgba(111,24,22,.82);border:2px dashed rgba(255,255,255,.7);
   animation:pulse 2.2s ease-in-out infinite;transition:opacity .4s,transform .4s}
 .badge.lit{opacity:0;transform:scale(.4);animation:none;pointer-events:none}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.35)}50%{box-shadow:0 0 0 8px rgba(255,255,255,0)}}
@@ -94,22 +96,22 @@ h2{margin:0 0 10px;font-family:var(--font-display);font-weight:400;font-size:20p
 /* ticket */
 #reward{display:flex;flex-direction:column;gap:12px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
-.card h3{margin:0;font-family:var(--font-display);font-weight:400;font-size:21px}
+.card h3{margin:0;font-family:var(--font-display);font-weight:700;font-size:21px}
 .card p{margin:0;color:var(--muted);font-size:14px}
 .ticket{position:relative;overflow:hidden;border:0;color:var(--gold-ink);
-  background:linear-gradient(120deg,#ffd978,#ffb84d 55%,#ffd978);background-size:220% 100%;animation:sheen 4s linear infinite}
-.ticket p{color:#5b3b0c}
-.ticket .stamp-time{font-variant-numeric:tabular-nums;font-weight:700;font-size:13px;color:#5b3b0c;display:flex;align-items:center;gap:8px}
-.ticket .stamp-time i{width:8px;height:8px;border-radius:50%;background:#d6403f;animation:blink 1s ease-in-out infinite}
+  background:linear-gradient(120deg,#9f2a26,#b83a30 55%,#9f2a26);background-size:220% 100%;animation:sheen 4s linear infinite}
+.ticket p{color:#fbead0}
+.ticket .stamp-time{font-variant-numeric:tabular-nums;font-weight:700;font-size:13px;color:#fbead0;display:flex;align-items:center;gap:8px}
+.ticket .stamp-time i{width:8px;height:8px;border-radius:50%;background:#ffd978;animation:blink 1s ease-in-out infinite}
 @keyframes sheen{from{background-position:0 0}to{background-position:-220% 0}}
-.ticket.done{background:#2f2c6a;color:var(--muted);animation:none}
+.ticket.done{background:#eadcc0;color:var(--muted);animation:none}
 .ticket.done p,.ticket.done .stamp-time{color:var(--muted)}
 .ticket.done h3{text-decoration:line-through;text-decoration-thickness:2px}
-.hold{position:relative;appearance:none;border:2px solid rgba(58,38,8,.55);background:rgba(255,255,255,.35);color:var(--gold-ink);
+.hold{position:relative;appearance:none;border:2px solid #fbead0;background:#fff8e8;color:var(--red-deep);
   font:700 14px var(--font-body);border-radius:12px;padding:12px 14px;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation;cursor:pointer}
-.hold::before{content:"";position:absolute;inset:0;transform-origin:left;transform:scaleX(var(--p,0));background:rgba(58,38,8,.28)}
+.hold::before{content:"";position:absolute;inset:0;transform-origin:left;transform:scaleX(var(--p,0));background:rgba(159,42,38,.28)}
 .hold span{position:relative}
-.hold:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.hold:focus-visible{outline:3px solid #ffd978;outline-offset:2px}
 
 /* booth list */
 #booths{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -126,7 +128,7 @@ h2{margin:0 0 10px;font-family:var(--font-display);font-weight:400;font-size:20p
 .notes li::before{content:"";position:absolute;left:2px;top:.6em;width:5px;height:5px;border-radius:50%;background:var(--line)}
 
 #toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);opacity:0;pointer-events:none;
-  background:#fff;color:#1b1840;font-weight:700;font-size:14px;padding:12px 18px;border-radius:999px;box-shadow:0 8px 30px rgba(0,0,0,.4);max-width:calc(100vw - 32px);text-align:center;transition:.35s;z-index:20}
+  background:#4a1d17;color:#fff8e8;font-weight:700;font-size:14px;padding:12px 18px;border-radius:999px;box-shadow:0 8px 30px rgba(0,0,0,.4);max-width:calc(100vw - 32px);text-align:center;transition:.35s;z-index:20}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 
 #dev{border:1px dashed var(--muted);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px}
@@ -140,7 +142,7 @@ h2{margin:0 0 10px;font-family:var(--font-display);font-weight:400;font-size:20p
 .qr div{line-height:0}
 
 /* stamp seal */
-#stampFx{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;pointer-events:none;z-index:30;visibility:hidden;opacity:0;background:radial-gradient(circle,rgba(10,8,40,.6),rgba(10,8,40,.78))}
+#stampFx{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;pointer-events:none;z-index:30;visibility:hidden;opacity:0;background:radial-gradient(circle,rgba(55,18,14,.62),rgba(55,18,14,.82))}
 #stampFx.go{visibility:visible;animation:fxbg 1.6s ease forwards}
 @keyframes fxbg{0%{opacity:0}12%{opacity:1}78%{opacity:1}100%{opacity:0}}
 .seal-wrap{position:relative;width:min(56vw,230px);aspect-ratio:1}
@@ -164,17 +166,8 @@ h2{margin:0 0 10px;font-family:var(--font-display);font-weight:400;font-size:20p
 @keyframes shake{0%,100%{transform:none}20%{transform:translate(-3px,2px)}40%{transform:translate(3px,-2px)}60%{transform:translate(-2px,1px)}80%{transform:translate(2px,-1px)}}
 .booth.fresh .no{animation:inkpop .9s cubic-bezier(.2,1.4,.4,1)}
 @keyframes inkpop{0%{transform:scale(2.4) rotate(-20deg);box-shadow:0 0 0 0 rgba(255,207,107,.8)}60%{transform:scale(.92)}100%{transform:none;box-shadow:0 0 0 14px rgba(255,207,107,0)}}
-#pinModal{position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:20px;background:rgba(10,8,40,.8)}
-#pinModal.open{display:grid;animation:fadein .25s}
-#pinForm{width:100%;max-width:300px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;align-items:center;gap:10px}
-#pinForm b{font-family:var(--font-display);font-weight:400;font-size:20px}
-#pinForm p{margin:0;color:var(--muted);font-size:13px}
-#pinIn{width:100%;text-align:center;letter-spacing:.5em;font:700 24px var(--font-body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px}
-#pinIn:focus-visible{outline:2px solid var(--gold)}
-.pin-msg{min-height:1.4em;color:var(--red)!important}
-.btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--line);padding:8px 22px}
 /* postcard */
-#postcard{position:fixed;inset:0;z-index:40;display:none;place-items:center;padding:20px max(16px,env(safe-area-inset-right,0px)) 20px max(16px,env(safe-area-inset-left,0px));background:rgba(10,8,40,.84);overflow:auto}
+#postcard{position:fixed;inset:0;z-index:40;display:none;place-items:center;padding:20px max(16px,env(safe-area-inset-right,0px)) 20px max(16px,env(safe-area-inset-left,0px));background:rgba(55,18,14,.88);overflow:auto}
 #postcard.open{display:grid;animation:fadein .4s}
 @keyframes fadein{from{opacity:0}to{opacity:1}}
 .pc{width:100%;max-width:420px;display:flex;flex-direction:column;align-items:center;gap:14px}
@@ -182,24 +175,57 @@ h2{margin:0 0 10px;font-family:var(--font-display);font-weight:400;font-size:20p
 @keyframes drop{from{transform:translateY(-60px) rotate(-8deg) scale(.9);opacity:0}to{transform:rotate(-1.5deg);opacity:1}}
 .pc-card img{width:100%;display:block;border-radius:3px;-webkit-touch-callout:default}
 .pc-card p{margin:8px 0 0;color:#5b3b0c;font-family:var(--font-display);text-align:center;font-size:18px}
-.pc .hint{margin:0;color:var(--muted);font-size:13px}
-.btn{font:700 15px var(--font-body);color:var(--gold-ink);background:var(--gold);border:0;border-radius:12px;padding:12px 28px;cursor:pointer}
-.btn:focus-visible,.link:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.link{align-self:flex-start;background:none;border:0;padding:2px 0;font:700 13px var(--font-body);color:#5b3b0c;text-decoration:underline;cursor:pointer}
+.pc .hint{margin:0;color:#f4e9d2;font-size:13px}
+.btn{font:700 15px var(--font-body);color:var(--gold-ink);background:var(--red);border:1px solid var(--gold);border-radius:12px;padding:12px 28px;cursor:pointer}
+.btn:focus-visible,.link:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.link{align-self:flex-start;background:none;border:0;padding:2px 0;font:700 13px var(--font-body);color:#fbead0;text-decoration:underline;cursor:pointer}
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
 }
+
+/* hand-drawn ribbon frame */
+body{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.45' numOctaves='3' stitchTiles='stitch'/%3E%3CfeDiffuseLighting surfaceScale='1.1' lighting-color='%23fff'%3E%3CfeDistantLight azimuth='45' elevation='60'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23p)' opacity='.13'/%3E%3C/svg%3E") var(--bg);padding-inline:max(4px,env(safe-area-inset-left,0px)) max(4px,env(safe-area-inset-right,0px));padding-block:8px 24px}
+.wrap{position:relative;padding:34px 34px 46px;gap:24px}
+.frame{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.merry{display:block;width:100%;margin-bottom:-18px}
+.merry text{font:40px Pacifico,cursive;fill:var(--green)}
+header{text-align:center;align-items:center}
+.eyebrow{color:var(--muted);letter-spacing:0;font-weight:400}
+h1{font-weight:400;font-size:32px}
+h2,.card h3{font-weight:400}
+h2{color:var(--red);text-align:center}
+.scene{border:0;outline:0;border-radius:90px 90px 12px 12px;background:#f3e9d4;box-shadow:0 0 0 2px var(--red),0 0 0 6px var(--bg),0 0 0 7px var(--gold)}
+.scene.complete{border:0;box-shadow:0 0 0 2px var(--red),0 0 0 6px var(--bg),0 0 0 8px var(--gold)}
+.photo.base{opacity:.16;filter:grayscale(1) sepia(.4)}
+.scene.complete .photo.base{opacity:1;filter:none}
+.badge{background:var(--red);border:2px solid #fff8e8;font-family:var(--font-display)}
+.card{background:transparent;border:0;border-block:1.5px dashed var(--line);border-radius:0;text-align:center;padding:16px 4px}
+.card.ticket{border:0;border-radius:16px;padding:18px 16px;background:var(--red);animation:none}
+.card.ticket.done{background:#f0e5cd}
+.hold{font-family:var(--font-display);font-weight:400;font-size:15px;border-radius:999px}
+.link{align-self:center}
+#booths{gap:4px 8px}
+.booth{background:transparent;border:0;padding:8px 0;gap:8px}
+.booth b{font:400 15px var(--font-display)}
+.dot{background:transparent}
+.btn{border-radius:999px;font-family:var(--font-display);font-weight:400}
+.notes{font-size:12px}
 </style>
 
 
 <style>
-html{-webkit-text-size-adjust:100%;background:#14123a}
+html{-webkit-text-size-adjust:100%;background:#fbf6ea}
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 img{max-width:100%}
 </style>
 </head>
 <body>
 <main class="wrap">
+  <svg class="frame" id="frame" aria-hidden="true"></svg>
+  <svg class="merry" viewBox="0 0 300 92" role="img" aria-label="Merry Christmas">
+    <path id="arc" d="M14 86Q150 6 286 86" fill="none"/>
+    <text><textPath href="#arc" startOffset="50%" text-anchor="middle">Merry Christmas</textPath></text>
+  </svg>
   <header>
     <p class="eyebrow">전통주갤러리 · 크리스마스마켓</p>
     <h1 id="ttl">마을을<br>밝혀 주세요</h1>
@@ -262,15 +288,6 @@ img{max-width:100%}
     <button type="button" class="btn" data-act="close">닫기</button>
   </div>
 </div>
-<div id="pinModal" role="dialog" aria-label="직원 확인">
-  <form id="pinForm" autocomplete="off">
-    <b>직원 확인</b>
-    <p>직원이 암호를 입력해 주세요.</p>
-    <input id="pinIn" type="password" inputmode="numeric" maxlength="8" autocomplete="off" aria-label="직원 암호">
-    <p id="pinMsg" class="pin-msg" aria-live="polite"></p>
-    <button type="button" id="pinCancel" class="btn ghost">취소</button>
-  </form>
-</div>
 <div id="toast" role="status"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -294,15 +311,15 @@ const CONFIG = {
   storageKey: 'tjg-xmas-hanok-2026',
   staffPin: '2525',                                // 직원 암호(테스트 도구 열 때). 행사 전에 꼭 바꾸세요
   rewards: {
-    vin:  { at: 4, title: '뱅쇼 1잔 증정', text: '이 화면을 직원에게 보여 주세요.' },
-    draw: { at: 6, title: '선물 뽑기 도전권', text: '구매 후 이 화면을 직원에게 보여 주세요.' },
+    vin:  { at: 4, title: '모주 1잔 증정', text: '이 화면을 직원에게 보여 주세요.' },
+    draw: { at: 6, title: '선물 뽑기 도전권', text: '만원 이상 결제 시 참여할 수 있어요. 이 화면을 직원에게 보여 주세요.' },
     postcard: 'postcard.jpg'                       // 6개 완성 시 띄우는 크리스마스 엽서 이미지
   },
   // 부스별 도장 꾸미기: seal.color(색), seal.shape('circle' 동그라미 | 'square' 둥근 사각 | 'wavy' 물결 가장자리),
   // seal.top(위 글자, 기본은 부스 이름. 로고가 있으면 표시 안 함), seal.bottom(아래 글자, 기본 '시음 완료'),
   // seal.logo(로고 이미지 경로, 있으면 번호 대신 가운데에 표시. 투명 배경 PNG 한 가지 색이 가장 잘 어울려요)
   booths: [
-    { name: '까치락골',     piece: '와인',            msg: '마을이 한 곳 더 밝아졌어요', seal: { color: '#8a1f3d', shape: 'circle', logo: LOGO.b1 } },
+    { name: '까치락골',     piece: '과실주',            msg: '마을이 한 곳 더 밝아졌어요', seal: { color: '#8a1f3d', shape: 'circle', logo: LOGO.b1 } },
     { name: '성민도가',     piece: '탁주 · 약주',      msg: '마을이 한 곳 더 밝아졌어요', seal: { color: '#2f6b4f', shape: 'square', logo: LOGO.b2 } },
     { name: '옥수주조',     piece: '탁주',            msg: '마을이 한 곳 더 밝아졌어요', seal: { color: '#b07614', shape: 'wavy',   logo: LOGO.b3 } },
     { name: '유상곡수',     piece: '탁주 · 약주 · 증류주', msg: '마을이 한 곳 더 밝아졌어요', seal: { color: '#1f3a7a', shape: 'circle', logo: LOGO.b4 } },
@@ -396,11 +413,11 @@ const info = (t,p) => `<div class="card"><h3>${t}</h3><p>${p}</p></div>`;
 function renderReward(){
   const c = count(), R = CONFIG.rewards, parts = [];
   if(c < R.vin.at){
-    parts.push(info(c===0 ? '첫 스탬프를 찍어 보세요' : `뱅쇼까지 ${R.vin.at-c}곳 남았어요`,
-      `${R.vin.at}곳을 모으면 뱅쇼 1잔, ${R.draw.at}곳을 모두 모으면 크리스마스 엽서와 선물 뽑기 도전권을 드려요.`));
+    parts.push(info(c===0 ? '첫 스탬프를 찍어 보세요' : `모주까지 ${R.vin.at-c}곳 남았어요`,
+      `${R.vin.at}곳을 모으면 모주 1잔을 드려요. ${R.draw.at}곳의 스탬프를 모두 모으면 선물 뽑기 도전권을 드려요 (만원 이상 결제 시).`));
   } else {
     parts.push(ticketCard('vin', R.vin.title, R.vin.text, state.used.vin));
-    if(c < R.draw.at) parts.push(info(`${R.draw.at}곳을 모두 밝히면`, `크리스마스 엽서와 선물 뽑기 도전권이 열려요. ${R.draw.at-c}곳 남았어요.`));
+    if(c < R.draw.at) parts.push(info(`${R.draw.at}곳을 모두 밝히면`, `선물 뽑기 도전권을 드려요 (만원 이상 결제 시). ${R.draw.at-c}곳 남았어요.`));
   }
   if(c >= R.draw.at){
     parts.push(ticketCard('draw', R.draw.title, R.draw.text, state.used.draw,
@@ -502,7 +519,7 @@ function stamp(i){
     burst(i);
     const c = count(), R = CONFIG.rewards;
     toast(`${CONFIG.booths[i].name} 스탬프! ${CONFIG.booths[i].msg}`);
-    if(c===R.vin.at) setTimeout(()=>toast('뱅쇼 증정권이 열렸어요'),3000);
+    if(c===R.vin.at) setTimeout(()=>toast('모주 증정권이 열렸어요'),3000);
     if(c===N){ setTimeout(()=>toast('마을이 완성됐어요!'),200); showPostcardOnce(1000); }
   },600);
 }
@@ -527,21 +544,7 @@ function holdStart(btn){
   hold.raf = requestAnimationFrame(step);
 }
 function holdCancel(){ if(!hold) return; cancelAnimationFrame(hold.raf); hold.btn.style.setProperty('--p',0); hold=null; }
-let pending = null;
-function finish(key){            // 꾹 누르기가 끝나면 직원 암호를 먼저 확인
-  pending = key; $('pinIn').value = ''; $('pinMsg').textContent = '';
-  $('pinModal').classList.add('open'); setTimeout(()=>$('pinIn').focus(),60);
-}
-function closePin(){ $('pinModal').classList.remove('open'); pending = null; }
-function redeem(key){ state.used[key] = Date.now(); save(); renderReward(); toast('사용 처리했어요'); }
-function checkPin(){
-  const v = $('pinIn').value;
-  if(v === CONFIG.staffPin){ const k = pending; closePin(); if(k) redeem(k); }
-  else if(v.length >= CONFIG.staffPin.length){ $('pinMsg').textContent = '암호가 달라요'; $('pinIn').value = ''; }
-}
-$('pinIn').addEventListener('input',checkPin);
-$('pinForm').addEventListener('submit',e=>{ e.preventDefault(); checkPin(); });
-$('pinCancel').addEventListener('click',closePin);
+function finish(key){ state.used[key] = Date.now(); save(); renderReward(); toast('사용 처리했어요'); }
 document.addEventListener('pointerdown',e=>{ const b=e.target.closest('.hold'); if(b){ e.preventDefault(); holdStart(b);} });
 ['pointerup','pointercancel','pointerleave'].forEach(ev=>document.addEventListener(ev,holdCancel));
 document.addEventListener('contextmenu',e=>{ if(e.target.closest('.hold')) e.preventDefault(); });
@@ -596,6 +599,29 @@ $('devQr').addEventListener('click',()=>{
     try{ new QRCode(q,{text:base+'#booth-'+(i+1),width:110,height:110,correctLevel:QRCode.CorrectLevel.M}); }catch(err){ q.textContent='QR 라이브러리를 불러오지 못했어요'; }
   });
 });
+
+function drawFrame(){
+  const el = $('frame'), W = el.clientWidth, H = el.clientHeight; if(!W || !H) return;
+  const m = 11, pts = [];
+  const edge = (x1,y1,x2,y2) => {
+    const L = Math.hypot(x2-x1,y2-y1), n = Math.ceil(L/6), nx = (y1-y2)/L, ny = (x2-x1)/L;
+    for(let i=0;i<n;i++){ const t=i/n, d = 3.2*Math.sin(t*L/19) + 1.6*Math.sin(t*L/7.5);
+      pts.push((x1+(x2-x1)*t+nx*d).toFixed(1)+' '+(y1+(y2-y1)*t+ny*d).toFixed(1)); }
+  };
+  edge(m,m,W-m,m); edge(W-m,m,W-m,H-m); edge(W-m,H-m,m,H-m); edge(m,H-m,m,m);
+  const bow = (x,y,a) => `<g transform="translate(${x} ${y}) rotate(${a})"><path d="M0 0C-7-10-19-11-18-2S-6 5 0 0C7-11 20-9 17 0S6 5 0 0M-1 1Q-3 10-11 15M1 1Q5 9 11 13"/><circle r="2.2" fill="#a51d1d"/></g>`;
+  let out = `<g fill="none" stroke="#a51d1d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M${pts.join('L')}Z"/>`;
+  out += bow(W*.23,m,-6) + bow(W*.78,m,7) + bow(W*.27,H-m,4) + bow(W*.73,H-m,-5);
+  const n = Math.max(2, Math.round(H/330));
+  let dots = '';
+  for(let i=1;i<=n;i++){
+    const y = H*i/(n+1);
+    out += i%2 ? bow(m,y-40,-80) + bow(W-m,y+40,82) : bow(m,y+30,-96) + bow(W-m,y-30,96);
+    dots += `<circle cx="${m+13}" cy="${y+50}" r="3"/><circle cx="${W-m-13}" cy="${y-55}" r="3"/>`;
+  }
+  el.innerHTML = out + `</g><g fill="#e3b23c">${dots}<circle cx="${W*.38}" cy="${m+15}" r="3"/><circle cx="${W*.64}" cy="${H-m-15}" r="3"/></g>`;
+}
+new ResizeObserver(drawFrame).observe(document.querySelector('.wrap'));
 
 buildScene(); render(); handleUrl();
 showPostcardOnce(900);   // 6개를 모은 뒤 처음 다시 열었을 때도 한 번 자동으로 보여 줌
